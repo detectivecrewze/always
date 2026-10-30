@@ -13,6 +13,12 @@ export async function generateMetadata({ params }) {
   const recipient = gift.recipient ? gift.recipient.trim() : 'You';
   const title = `For ${recipient} — A Special Gift`;
   const description = gift.gateSubtitle || 'Something Special For u';
+  const albumCover = gift.music?.cover || gift.music?.coverUrl || null;
+  const previewImage = albumCover
+    ? albumCover.startsWith('http')
+      ? albumCover
+      : new URL(albumCover, 'https://anniv.for-you-always.my.id').toString()
+    : null;
 
   return {
     title,
@@ -24,11 +30,13 @@ export async function generateMetadata({ params }) {
       siteName: 'For you, Always.',
       locale: 'id_ID',
       type: 'website',
+      ...(previewImage ? { images: [{ url: previewImage, alt: `${recipient}'s gift soundtrack cover` }] } : {}),
     },
     twitter: {
-      card: 'summary',
+      card: previewImage ? 'summary_large_image' : 'summary',
       title,
       description,
+      ...(previewImage ? { images: [previewImage] } : {}),
     },
   };
 }
