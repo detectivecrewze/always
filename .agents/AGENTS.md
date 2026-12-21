@@ -561,3 +561,7 @@ circleWishes: [
       - **Reframe Judul Otomatis**: Ganti judul standar `"A Circle of Love For You"` menjadi judul yang intimate seperti `"Captured in Motion / Our Favorite Moments"` (untuk video klip) atau `"Seven Little Notes / From My Heart"` (untuk catatan & foto kenangan).
       - **Sanitasi Media**: Pastikan `mediaType: "video"` untuk file video, dan `audioUrl: ""` (kosong) agar tidak muncul player VN hantu.
       - **Sign-off / Slot Names**: Buat nama slot konsisten dan manis (menggunakan panggilan sayang pengirim seperti `"fhawaw 🤍"` atau judul topik kartu).
+
+## Optional LDR Section
+
+Read [docs/LDR_SECTION.md](../docs/LDR_SECTION.md) for the additive LDR fields, Studio pin controls, and map behavior. Default is off: only boolean `ldrEnabled: true` renders the section. Do not enable existing gifts in bulk. Location defaults are empty; never invent customer coordinates or distance. When processing an explicitly requested LDR gift, carry its LDR fields into gift and draft as applicable.

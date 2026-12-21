@@ -10,6 +10,7 @@ import AmbientParticles from '@/components/AmbientParticles';
 import HeroSection from '@/components/HeroSection';
 import TimeSection from '@/components/TimeSection';
 import IntroSection from '@/components/IntroSection';
+import LdrSection from '@/components/LdrSection';
 import ReasonCards from '@/components/ReasonCards';
 import SeasonsSection from '@/components/SeasonsSection';
 import CircleWishesSection from '@/components/CircleWishesSection';
@@ -323,6 +324,7 @@ export default function GiftPage({ data }) {
               isLocked={isPreview}
             />
 
+            {data.ldrEnabled === true && <LdrSection data={data} />}
 
             {(data.reasonsEnabled !== undefined ? data.reasonsEnabled : Boolean(data.reasons && data.reasons.length > 0)) && data.reasons && data.reasons.length > 0 && (
               <ReasonCards 

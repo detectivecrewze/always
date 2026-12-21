@@ -7,8 +7,9 @@ import AestheticQRCode from '@/components/AestheticQRCode';
 import { themes } from '@/lib/themes';
 import { resolveMapLocation } from '@/lib/mapLocation';
 import { isVideoMedia } from '@/lib/videoValidation';
+import LdrStudioPanel from '@/components/LdrStudioPanel';
 
-const TABS = ['Theme', 'Opening', 'Hero', 'Time', 'Letter', 'Reasons', 'Seasons', 'Circle Wishes', 'Gallery', 'Invitation', 'Music', 'Closing'];
+const TABS = ['Theme', 'Opening', 'Hero', 'Time', 'Letter', 'LDR', 'Reasons', 'Seasons', 'Circle Wishes', 'Gallery', 'Invitation', 'Music', 'Closing'];
 
 // ── Styles ────────────────────────────────────────────────────────
 const S = {
@@ -2171,7 +2172,7 @@ function TabClosing({ data, set, slug }) {
   </>);
 }
 
-const TAB_COMPONENTS = [TabTheme, TabOpening, TabHero, TabTime, TabLetter, TabReasons, TabSeasons, TabCircleWishes, TabGallery, TabInvitation, TabMusic, TabClosing];
+const TAB_COMPONENTS = [TabTheme, TabOpening, TabHero, TabTime, TabLetter, LdrStudioPanel, TabReasons, TabSeasons, TabCircleWishes, TabGallery, TabInvitation, TabMusic, TabClosing];
 
 // ── Main Editor ───────────────────────────────────────────────────
 export default function StudioEditor({ params: paramsPromise }) {
@@ -2406,7 +2407,7 @@ export default function StudioEditor({ params: paramsPromise }) {
               <span style={S.previewLabel}>Live Preview</span>
               <button style={S.smallBtn('#888')} onClick={() => setPreviewKey((k) => k + 1)}>Refresh</button>
             </div>
-            <iframe key={previewKey} src={`/${slug}?studio=1`} style={S.iframe} title="Preview" />
+            <iframe key={previewKey} src={`/${slug}?studio=1${TABS[activeTab] === 'LDR' ? '#ldr-section' : ''}`} style={S.iframe} title="Preview" />
           </div>
         </div>
 
