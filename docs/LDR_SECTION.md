@@ -8,7 +8,19 @@ Open a gift's Studio editor, select **LDR**, and enable **Aktifkan section LDR**
 
 Select **A · Pin asal** or **B · Pin tujuan** and click/tap the world map. For precise positions, paste decimal `latitude, longitude` or a full Google Maps URL containing coordinates. Short `maps.app.goo.gl` links cannot supply coordinates; expand them manually or use coordinates. City names are editable labels and are not geocoded.
 
-**Save Changes** uses the existing gift API and refreshes the gift preview. Disabling LDR hides the section without removing its fields. No change to customer forms, music, uploads, authentication, payment, or other sections is required.
+**Save Changes** uses the existing gift API and refreshes the gift preview. Disabling LDR hides the section without removing its fields.
+
+## Customer form intake
+
+Step 1 places **Tambahkan peta LDR** after the relationship choices. It is independent of the occasion and defaults off for Personal and Circle forms. **Lihat Contoh LDR** remains available while off; the modal uses the actual section renderer, follows the selected theme and language, and explicitly shows example locations rather than interpreting customer text as pins.
+
+When enabled, each person supplies a city/district or country, with an optional Maps link. Country-only entries are accepted so unknown details can be confirmed later. Customers do not enter distance or use the Studio coordinate controls. The existing draft flow saves these fields, and the review summary, Detail Order, Incoming Orders, Live Drafts and History show the request and both locations.
+
+`src/lib/ldrIntake.js` shares validation and normalization between the form and order API. Only an explicit boolean `true` enables intake. Labels are trimmed without rewriting their contents. Active requests require both location groups and reject oversized values or unsafe link schemes. New form submissions with an explicit opt-out clear intake locations from the submitted order.
+
+**Apply to Gift** transfers the request to Studio. Unchanged locations with no new link retain admin-confirmed pins; changed locations clear the affected stale pin, and changed labels/pins clear the old distance for reconfirmation. Other gift fields and custom LDR copy are preserved. Short Maps links remain available to open in Studio but never create an inferred pin. Admins must confirm pins and distance using the existing controls.
+
+Legacy drafts with `moment: "LDR"` keep that occasion without automatically enabling the new option. Legacy orders and cached old form submissions that omit `ldrEnabled` do not acquire an implicit opt-out and do not disable an existing admin-authored LDR section. An explicit false flag hides the section without deleting stored gift fields. Music, uploads, authentication, payment and unrelated gift sections are unchanged by this intake feature.
 
 ## Additive fields
 

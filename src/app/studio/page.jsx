@@ -6,6 +6,8 @@ import playlist from './playlist.json';
 import AestheticQRCode from '@/components/AestheticQRCode';
 import { themes } from '@/lib/themes';
 import { isVideoMedia } from '@/lib/videoValidation';
+import { applyLdrIntake, formatLdrLocation } from '@/lib/ldrIntake';
+import LdrRequestSummary from '@/components/LdrRequestSummary';
 
 const HISTORY_PAGE_SIZE = 20;
 const DRAFT_STALE_DAYS = 7;
@@ -377,6 +379,7 @@ export default function StudioDashboard() {
 
       const updatedGift = {
         ...existingGift,
+        ...applyLdrIntake(existingGift, order),
         theme: order.theme,
         music: newMusic,
         photos: order.photos && order.photos.length > 0 ? order.photos.map(p => ({ url: p, caption: '' })) : existingGift.photos,
@@ -1095,6 +1098,7 @@ export default function StudioDashboard() {
                           <span>{o.status === 'ready_to_craft' ? `Ready to Craft · ${o.usedSlots || o.circleWishesCount || 0}/${o.totalSlots || o.circleQuota || 8} ucapan` : `Collecting · ${o.usedSlots || o.circleWishesCount || 0}/${o.totalSlots || o.circleQuota || 8} ucapan`}</span>
                         </div>
                       )}
+                      {o.ldrEnabled === true && <div style={{ color: '#c4b5fd', fontSize: '0.72rem', marginBottom: '0.5rem', overflowWrap: 'anywhere' }}>LDR · {formatLdrLocation(o, 'Origin')} → {formatLdrLocation(o, 'Destination')}</div>}
                       {o.invitationEnabled && (
                         <div style={{
                           display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
@@ -1197,6 +1201,7 @@ export default function StudioDashboard() {
                       <div style={S.cardName}>From: {d.sender || '...'}</div>
                       <div style={{ fontSize: '0.85rem', color: '#aaa', marginBottom: '0.2rem' }}>To: {d.recipient || '...'} (/{d.slug})</div>
                       <div style={{ fontSize: '0.8rem', color: '#888', marginBottom: d.invitationEnabled ? '0.5rem' : '1rem' }}>Theme: {getThemeDisplayName(d.theme)}</div>
+                      {d.ldrEnabled === true && <div style={{ color: '#c4b5fd', fontSize: '0.72rem', marginBottom: '0.5rem', overflowWrap: 'anywhere' }}>LDR · {formatLdrLocation(d, 'Origin')} → {formatLdrLocation(d, 'Destination')}</div>}
                       {d.invitationEnabled && (
                         <div style={{ display: 'inline-flex', background: '#EC489918', border: '1px solid #EC489940', color: '#F9A8D4', borderRadius: '6px', padding: '2px 8px', marginBottom: '0.8rem', fontSize: '0.7rem', fontWeight: 600 }}>
                           Invitation draft · {formatInvitationDate(d.invitationDate)}
@@ -1309,6 +1314,7 @@ export default function StudioDashboard() {
                         </div>
                       )}
 
+                      {o.ldrEnabled === true && <div style={{ color: '#c4b5fd', fontSize: '0.72rem', marginBottom: '0.5rem', overflowWrap: 'anywhere' }}>LDR · {formatLdrLocation(o, 'Origin')} → {formatLdrLocation(o, 'Destination')}</div>}
                       <div style={S.cardName}>From: {o.sender}</div>
                       <div style={{ fontSize: '0.85rem', color: '#888', marginBottom: '1rem' }}>To: {o.recipient} (/{o.slug})</div>
                       <div style={{ ...S.actions, marginTop: '0.5rem' }}>
@@ -1462,6 +1468,7 @@ export default function StudioDashboard() {
                 </div>
               </div>
 
+              {selectedOrder.ldrEnabled === true && <div style={{ gridColumn: 'span 2', minWidth: 0 }}><LdrRequestSummary data={selectedOrder} /></div>}
               {selectedOrder.invitationEnabled && (
                 <div style={{ gridColumn: 'span 2', background: '#EC489910', border: '1px solid #EC489940', borderRadius: '10px', padding: '0.9rem 1rem' }}>
                   <div style={{ ...S.label, color: '#F9A8D4', marginBottom: '0.7rem' }}>Invitation Request</div>

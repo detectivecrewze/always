@@ -3,6 +3,7 @@ import { verifySession } from '@/lib/auth';
 import { isKVConfigured, putOrder, listOrders, getOrder } from '@/lib/kv';
 import { getWishesBySlug } from '@/lib/wishes';
 import { createInitialSlots, saveOrder } from '@/lib/circleSlots';
+import { getLdrIntakeError, normalizeLdrIntake } from '@/lib/ldrIntake';
 import fs from 'fs';
 import path from 'path';
 
@@ -40,6 +41,8 @@ export async function POST(request) {
       return NextResponse.json({ error: 'sender, recipient, and slug are required' }, { status: 400 });
     }
 
+    const ldrError = getLdrIntakeError(data, 'en');
+    if (ldrError) return NextResponse.json({ error: ldrError }, { status: 400 });
     const invitationEnabled = data.invitationEnabled === true;
     if (invitationEnabled) {
       const validDate = /^\d{4}-\d{2}-\d{2}$/.test(data.invitationDate || '');
@@ -65,6 +68,7 @@ export async function POST(request) {
     const order = {
       ...data,
       orderId,
+      ...(Object.hasOwn(data, 'ldrEnabled') ? normalizeLdrIntake(data) : {}),
       isCircle,
       invitationEnabled,
       invitationDate: invitationEnabled ? data.invitationDate : '',

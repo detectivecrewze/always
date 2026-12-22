@@ -4,6 +4,10 @@ import { useState, useRef, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { themes } from '@/lib/themes';
+import { LDR_INTAKE_DEFAULTS, getLdrIntakeError } from '@/lib/ldrIntake';
+import LdrRequestCard from '@/components/LdrRequestCard';
+import LdrRequestSummary from '@/components/LdrRequestSummary';
+import LdrPreviewModal from '@/components/LdrPreviewModal';
 import playlist from '@/app/studio/playlist.json';
 import { Flower2, Leaf, Clock, Heart, Music, Image as ImageIcon, Lock, CheckCircle2, Sparkles, Video, Star, Camera, Handshake, HeartHandshake, CalendarDays, MapPin } from 'lucide-react';
 
@@ -58,6 +62,7 @@ export default function OrderForm() {
   const isSubmittingRef = useRef(false);
 
   const [data, setData] = useState({
+    ...LDR_INTAKE_DEFAULTS,
     sender: '',
     recipient: '',
     nickname: '',
@@ -209,6 +214,8 @@ export default function OrderForm() {
       setValidationError(isEn ? 'Please fill in the main message you want to share.' : 'Mohon isi pesan utama yang ingin disampaikan.');
       return;
     }
+    const ldrError = step === 1 ? getLdrIntakeError(data, isEn ? 'en' : 'id') : '';
+    if (ldrError) { setValidationError(ldrError); return; }
     setStep(s => Math.min(4, s + 1));
   };
 
@@ -299,6 +306,8 @@ export default function OrderForm() {
       alert(isEn ? 'Please fill in the main message you want to share.' : 'Mohon isi pesan utama yang ingin disampaikan.');
       return;
     }
+    const ldrError = getLdrIntakeError(data, isEn ? 'en' : 'id');
+    if (ldrError) { alert(ldrError); return; }
     const invitationError = getInvitationValidationError();
     if (invitationError) {
       alert(invitationError);
@@ -401,7 +410,7 @@ export default function OrderForm() {
   const MOMENTS = [
     { id: 'Ultah', label: isEn ? 'Birthday' : 'Ultah' },
     { id: 'Anniversary', label: isEn ? 'Anniversary' : 'Anniversary' },
-    { id: 'LDR', label: isEn ? 'LDR' : 'LDR' },
+    ...(data.moment === 'LDR' ? [{ id: 'LDR', label: 'LDR' }] : []),
     { id: 'Wisuda', label: isEn ? 'Graduation' : 'Wisuda' },
     { id: 'Friendship', label: isEn ? 'Friendship' : 'Friendship' },
     { id: 'Just Because', label: isEn ? 'Just Because' : 'Just Because' },
@@ -990,6 +999,7 @@ export default function OrderForm() {
                 </div>
               </div>
 
+                <LdrRequestCard data={data} update={update} theme={currentTheme} isEn={isEn} onPreview={() => openPreviewModal('ldr')} />
               </div>
           </div>
         )}
@@ -1829,6 +1839,8 @@ export default function OrderForm() {
                       alert(isEn ? 'Some media failed to upload. Please remove or re-upload the error files before continuing.' : 'Ada foto/media yang gagal diunggah. Mohon hapus atau unggah ulang file yang error sebelum melanjutkan.');
                       return;
                     }
+                    const ldrError = getLdrIntakeError(data, isEn ? 'en' : 'id');
+                    if (ldrError) { alert(ldrError); return; }
                     const invitationError = getInvitationValidationError();
                     if (invitationError) {
                       alert(invitationError);
@@ -2260,7 +2272,7 @@ export default function OrderForm() {
 
         {/* --- PLAYLIST MODAL --- */}
         {showPlaylistModal && (
-          <motion.div 
+          <motion.div key="playlist-modal"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
             onClick={() => setShowPlaylistModal(false)}
             style={{ 
@@ -2345,8 +2357,9 @@ export default function OrderForm() {
         )}
 
         {/* --- DUAL EDITION PREVIEW MODAL (PERSONAL VS CIRCLE) --- */}
-        {showPreviewModal && (
-          <motion.div
+        {showPreviewModal && previewTab === 'ldr' && <LdrPreviewModal key="ldr-preview" themeId={data.theme} isEn={isEn} onClose={() => setShowPreviewModal(false)} />}
+        {showPreviewModal && previewTab !== 'ldr' && (
+          <motion.div key="gift-preview"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -2685,7 +2698,7 @@ export default function OrderForm() {
         )}
         {/* --- ORDER REVIEW MODAL (FINAL CONFIRMATION STEP) --- */}
         {showReviewModal && (
-          <motion.div
+          <motion.div key="order-review"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -3038,6 +3051,8 @@ export default function OrderForm() {
                     </div>
                   </div>
                 )}
+
+                <LdrRequestSummary data={data} isEn={isEn} color={currentTheme.text} />
 
                 {/* Card 4: Galeri Media & Foto */}
                 <div

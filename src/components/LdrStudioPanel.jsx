@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 import { LDR_DEFAULTS, getLdrDistance } from '@/lib/ldr';
-import { extractMapCoordinates } from '@/lib/mapLocation';
+import { extractMapCoordinates, safeExternalUrl } from '@/lib/mapLocation';
 import LdrMap from './LdrMap';
 
 const inputStyle = { width: '100%', background: '#0f0f0f', border: '1px solid #333', borderRadius: 6, color: '#f5f5f5', padding: '10px 12px', fontSize: 13, marginTop: 7, boxSizing: 'border-box' };
@@ -21,6 +21,7 @@ export default function LdrStudioPanel({ data, set }) {
         <input id={`${formId}-${key}`} aria-describedby={help ? `${formId}-${key}-help` : undefined} style={inputStyle} type={key === 'ldrDistanceKm' ? 'number' : 'text'} min={key === 'ldrDistanceKm' ? '0' : undefined} step={key === 'ldrDistanceKm' ? 'any' : undefined} value={content[key]} onChange={event => set(key, event.target.value)} />
       )}
       {help && <p id={`${formId}-${key}-help`} style={{ fontSize: 11, lineHeight: 1.6, color: '#999', marginTop: 6 }}>{help}</p>}
+      {key.endsWith('Coordinates') && safeExternalUrl(content[key]) && <a href={safeExternalUrl(content[key])} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', fontSize: 11, marginTop: 7, color: '#c4b5fd', textDecoration: 'underline' }}>Buka lokasi {key.includes('Origin') ? 'asal' : 'tujuan'}</a>}
     </div>
   );
 

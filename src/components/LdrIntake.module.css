@@ -1,0 +1,35 @@
+.card { border: 1px solid color-mix(in srgb, var(--intake-text) 22%, transparent); background: color-mix(in srgb, var(--intake-text) 4%, transparent); border-radius: 18px; padding: 1.25rem; color: var(--intake-text); min-width: 0; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+.title { font-size: .95rem; font-weight: 600; line-height: 1.5; display: flex; align-items: center; gap: .5rem; }
+.optional { font-size: .65rem; font-weight: 400; opacity: .65; }
+.description { font-size: .77rem; line-height: 1.7; opacity: .75; margin-top: .55rem; }
+.toggleArea { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; cursor: pointer; flex-shrink: 0; }
+.switch { appearance: none; position: relative; width: 40px; height: 24px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--intake-text) 35%, transparent); background: transparent; cursor: pointer; }
+.switch::before { content: ''; position: absolute; width: 16px; height: 16px; top: 3px; left: 3px; border-radius: 50%; background: var(--intake-text); transition: transform .15s; }
+.switch:checked { background: var(--intake-text); }
+.switch:checked::before { transform: translateX(16px); background: var(--intake-bg); }
+.switch:focus-visible { outline: 2px solid var(--intake-text); outline-offset: 3px; }
+.previewButton { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid color-mix(in srgb, var(--intake-text) 24%, transparent); color: inherit; background: transparent; border-radius: 24px; padding: .6rem .85rem; min-height: 44px; font-size: .75rem; cursor: pointer; margin-top: .9rem; }
+.locations { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.3rem; }
+.location { min-width: 0; border-top: 1px solid color-mix(in srgb, var(--intake-text) 14%, transparent); padding-top: 1rem; }
+.location h3 { font-size: .85rem; font-weight: 600; margin-bottom: .85rem; }
+.field { margin-bottom: .85rem; }
+.field label { display: block; font-size: .72rem; opacity: .8; margin-bottom: .4rem; }
+.field input { color: inherit; font-size: .85rem; background: color-mix(in srgb, var(--intake-text) 4%, transparent); width: 100%; min-width: 0; border: 1px solid color-mix(in srgb, var(--intake-text) 25%, transparent); border-radius: 8px; min-height: 44px; padding: .6rem .65rem; outline-offset: 3px; }
+.field input::placeholder { color: inherit; opacity: .4; }
+.helper { margin-top: .7rem; font-size: .72rem; line-height: 1.7; opacity: .7; }
+.summary { background: color-mix(in srgb, var(--intake-text) 4%, transparent); border: 1px solid color-mix(in srgb, var(--intake-text) 16%, transparent); border-radius: 14px; padding: 1rem; color: var(--intake-text); min-width: 0; }
+.summaryTitle { font-size: .78rem; font-weight: 600; display: flex; align-items: center; gap: .5rem; margin-bottom: .9rem; }
+.summaryGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.summaryGrid span { display: block; font-size: .65rem; opacity: .6; margin-bottom: .3rem; }
+.summaryGrid strong { display: block; font-size: .8rem; line-height: 1.6; font-weight: 500; overflow-wrap: anywhere; }
+.summaryGrid a { display: inline-block; font-size: .72rem; text-decoration: underline; margin-top: .45rem; }
+.overlay { position: fixed; inset: 0; z-index: 1100; background: #000b; backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: .75rem; }
+.dialog { background: var(--color-bg); color: var(--color-text); width: 100%; max-width: 520px; max-height: 90dvh; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 70px #0006; }
+.dialogHeader { padding: 1rem 1.1rem; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 15%, transparent); display: flex; align-items: flex-start; gap: 1rem; flex-shrink: 0; }
+.dialogHeader h2 { font-size: .9rem; font-weight: 600; }
+.dialogHeader p { margin-top: .35rem; font-size: .7rem; opacity: .7; line-height: 1.6; }
+.close { background: transparent; color: inherit; border: 0; padding: .6rem; min-height: 44px; min-width: 44px; cursor: pointer; margin: -.5rem -.4rem 0 auto; }
+.previewBody { overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
+.previewBody :global(#ldr-section) { padding-top: 2rem; padding-bottom: 2rem; }
+@media (max-width: 560px) { .locations, .summaryGrid { grid-template-columns: 1fr; } .card { padding: 1rem; } }

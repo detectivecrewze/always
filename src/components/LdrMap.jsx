@@ -7,7 +7,7 @@ import land from '@/data/ldr-land.json';
 import { getLdrMap, buildLdrFlight, mapPointToCoordinates } from '@/lib/ldrMap';
 import styles from './LdrSection.module.css';
 
-export default function LdrMap({ data, onSelect, selectedPin = 'origin', originLabel = 'asal', destinationLabel = 'tujuan' }) {
+export default function LdrMap({ data, onSelect, selectedPin = 'origin', originLabel = 'asal', destinationLabel = 'tujuan', locale = 'id' }) {
   const mapId = useId();
   const reducedMotion = useReducedMotion();
   const map = useMemo(() => getLdrMap(data, Boolean(onSelect)), [data, onSelect]);
@@ -29,7 +29,7 @@ export default function LdrMap({ data, onSelect, selectedPin = 'origin', originL
   };
   const graphic = (
     <svg viewBox="0 0 600 340" role="img" aria-labelledby={`${mapId}-title`} data-ldr-map="true">
-      <title id={`${mapId}-title`}>{`Peta ${originLabel} ke ${destinationLabel}`}</title>
+      <title id={`${mapId}-title`}>{locale === 'en' ? `Map from ${originLabel} to ${destinationLabel}` : `Peta ${originLabel} ke ${destinationLabel}`}</title>
       <defs><clipPath id={`${mapId}-clip`}><rect width="600" height="340" /></clipPath></defs>
       <g clipPath={`url(#${mapId}-clip)`}>
         <g className={styles.grid} fill="none" stroke="currentColor" strokeWidth=".8">
