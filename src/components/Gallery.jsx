@@ -61,10 +61,12 @@ function LockedPhotoCard({ index }) {
   );
 }
 
-export default function Gallery({ photos, galleryTitle1, galleryTitle2, freeCount }) {
+export default function Gallery({ photos, galleryTitle1, galleryTitle2, freeCount, singlePhotoStyle }) {
   const hasFreeLimit = freeCount != null && freeCount < photos.length;
   const visiblePhotos = hasFreeLimit ? photos.slice(0, freeCount) : photos;
   const hiddenCount = hasFreeLimit ? photos.length - freeCount : 0;
+  const onlyPhotoUrl = typeof photos[0] === 'string' ? photos[0] : photos[0]?.url;
+  const singlePhotoCutout = singlePhotoStyle === 'cutout' && photos.length === 1 && !hasFreeLimit && !/\.(mp4|webm|mov)$/i.test(onlyPhotoUrl || '');
 
   return (
     <section id="gallery-section" className="relative z-10 px-6 py-16 md:py-24 flex flex-col items-center">
@@ -87,9 +89,9 @@ export default function Gallery({ photos, galleryTitle1, galleryTitle2, freeCoun
         </h2>
       </motion.div>
 
-      {/* Photo Grid — uniform 2-col, all same size */}
+      {/* Existing grids stay unchanged; an explicit single-photo cutout is centered. */}
       <motion.div
-        className="grid grid-cols-2 gap-4 md:gap-6 w-full max-w-[700px]"
+        className={singlePhotoCutout ? 'grid grid-cols-1 w-full max-w-[350px]' : 'grid grid-cols-2 gap-4 md:gap-6 w-full max-w-[700px]'}
         variants={container}
         initial="hidden"
         whileInView="visible"
@@ -108,8 +110,8 @@ export default function Gallery({ photos, galleryTitle1, galleryTitle2, freeCoun
               className="w-full min-w-0"
             >
               <div
-                className="theme-photo-frame relative group overflow-hidden rounded-2xl aspect-[4/5] w-full border border-white/10"
-                style={{
+                className={singlePhotoCutout && !isVideo ? 'relative group w-full' : 'theme-photo-frame relative group overflow-hidden rounded-2xl aspect-[4/5] w-full border border-white/10'}
+                style={singlePhotoCutout && !isVideo ? undefined : {
                   background: 'rgba(255,255,255,0.03)',
                   boxShadow: '0 8px 40px rgba(0,0,0,0.4)',
                 }}
@@ -128,7 +130,7 @@ export default function Gallery({ photos, galleryTitle1, galleryTitle2, freeCoun
                   <img
                     src={url}
                     alt={caption || `Memory ${i + 1}`}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className={singlePhotoCutout ? 'block w-full h-auto object-contain' : 'absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'}
                     onError={(e) => {
                       e.target.style.display = 'none';
                       e.target.parentElement.style.background = 'rgba(255,255,255,0.05)';
@@ -137,10 +139,10 @@ export default function Gallery({ photos, galleryTitle1, galleryTitle2, freeCoun
                 )}
 
                 {/* Bottom gradient for caption */}
-                <div
+                {!singlePhotoCutout && <div
                   className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
                   style={{ background: 'linear-gradient(to top, rgba(20,6,12,0.85) 0%, transparent 100%)' }}
-                />
+                />}
 
                 {/* Caption */}
                 {caption && (

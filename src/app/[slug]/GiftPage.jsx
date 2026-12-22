@@ -365,6 +365,7 @@ export default function GiftPage({ data }) {
                 photos={data.photos} 
                 galleryTitle1={data.galleryTitle1}
                 galleryTitle2={data.galleryTitle2}
+                singlePhotoStyle={data.gallerySinglePhotoStyle}
                 freeCount={isPreview ? 2 : undefined}
               />
             )}
