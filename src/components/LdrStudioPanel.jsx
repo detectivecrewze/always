@@ -35,6 +35,18 @@ export default function LdrStudioPanel({ data, set }) {
       </label>
       {!enabled && <p style={{ color: '#999', fontSize: 12, lineHeight: 1.7 }}>Section LDR tidak ditampilkan. Teks dan lokasi yang sudah diisi tetap tersimpan saat toggle dimatikan.</p>}
       {enabled && <>
+        <div style={{ fontSize: 12, color: '#bbb', marginBottom: 18 }}>
+          <span style={{ display: 'block', marginBottom: 7 }}>Bahasa label LDR</span>
+          <div style={{ display: 'flex', gap: 8 }}>
+            {[['id', 'Indonesia'], ['en', 'English']].map(([value, label]) => {
+              const active = (content.ldrLocale === 'en' ? 'en' : 'id') === value;
+              return (
+                <button key={value} type="button" aria-pressed={active} onClick={() => set('ldrLocale', value)} style={{ padding: '9px 12px', color: '#eee', background: active ? '#6d28d9' : '#222', border: '1px solid #555', borderRadius: 6, fontSize: 12 }}>{label}</button>
+              );
+            })}
+          </div>
+          <p style={{ fontSize: 11, lineHeight: 1.6, color: '#999', marginTop: 6 }}>Mengubah label bawaan: A · Dari/From, B · Untuk/To, dan teks jarak (Sekitar ... di antara kita / About ... between us). Judul, pesan, dan footnote tetap mengikuti teks yang kamu isi.</p>
+        </div>
         {field('ldrPreTitle', 'Pre-title')}
         {field('ldrTitle1', 'Judul baris 1')}
         {field('ldrTitle2', 'Judul baris 2')}

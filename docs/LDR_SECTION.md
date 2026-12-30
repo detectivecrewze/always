@@ -29,6 +29,7 @@ When processing a real order, carry the same LDR fields into `gift:{slug}` and `
 ```js
 {
   ldrEnabled: false,
+  ldrLocale: 'id', // 'id' | 'en'
   ldrPreTitle: 'a little map of us',
   ldrTitle1: 'Ada Jarak,',
   ldrTitle2: 'Ada Kita',
@@ -47,6 +48,8 @@ When processing a real order, carry the same LDR fields into `gift:{slug}` and `
 Coordinates are optional strings. Valid latitude is -90 to 90 and longitude -180 to 180; `0,0` is valid. A missing/invalid coordinate hides that pin. A flight requires two distinct projected positions. The gift fits both points, handles the date line, and calculates the plane's path and orientation from those points. Reduced motion displays a static plane.
 
 Distance is a separate, manually confirmed positive number. It appears only if both city names are present. It is never inferred from the map, city labels, or coordinates and is not a flight itinerary distance.
+
+`ldrLocale` only switches the built-in labels and distance text (`'id'` for Dari/Untuk/Sekitar, `'en'` for From/To/About); a missing value means Indonesian, and Studio's LDR tab sets it via **Bahasa label LDR**.
 
 ## Map asset and compatibility
 

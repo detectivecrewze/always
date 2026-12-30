@@ -22,3 +22,7 @@ export function getLdrDistance(data) {
   if (!data.ldrOriginCity?.trim() || !data.ldrDestinationCity?.trim()) return null;
   return Number.isFinite(distance) && distance > 0 ? distance : null;
 }
+
+export function getLdrLocale(data) {
+  return data?.ldrLocale === 'en' ? 'en' : 'id';
+}

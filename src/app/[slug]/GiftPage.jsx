@@ -21,6 +21,7 @@ import ClosingSection from '@/components/ClosingSection';
 import PreviewOnlyBadge from '@/components/PreviewOnlyBadge';
 import LockedSection from '@/components/LockedSection';
 import { themes, defaultTheme } from '@/lib/themes';
+import { getLdrLocale } from '@/lib/ldr';
 import { isSecretVideoUrl } from '@/lib/secretMedia';
 
 // Runtime normalization: fix audio wishes and ensure photo wishes aren't wrongly treated as audio
@@ -324,7 +325,7 @@ export default function GiftPage({ data }) {
               isLocked={isPreview}
             />
 
-            {data.ldrEnabled === true && <LdrSection data={data} />}
+            {data.ldrEnabled === true && <LdrSection data={data} locale={getLdrLocale(data)} />}
 
             {(data.reasonsEnabled !== undefined ? data.reasonsEnabled : Boolean(data.reasons && data.reasons.length > 0)) && data.reasons && data.reasons.length > 0 && (
               <ReasonCards 
