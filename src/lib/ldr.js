@@ -26,3 +26,11 @@ export function getLdrDistance(data) {
 export function getLdrLocale(data) {
   return data?.ldrLocale === 'en' ? 'en' : 'id';
 }
+
+export function getLdrVehicle(data) {
+  return data?.ldrVehicle === 'bus' ? 'bus' : 'plane';
+}
+
+export function getLdrMapZoom(data) {
+  return data?.ldrMapZoom === 'closeup' ? 'closeup' : 'normal';
+}

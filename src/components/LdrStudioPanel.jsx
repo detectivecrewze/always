@@ -47,6 +47,30 @@ export default function LdrStudioPanel({ data, set }) {
           </div>
           <p style={{ fontSize: 11, lineHeight: 1.6, color: '#999', marginTop: 6 }}>Mengubah label bawaan: A · Dari/From, B · Untuk/To, dan teks jarak (Sekitar ... di antara kita / About ... between us). Judul, pesan, dan footnote tetap mengikuti teks yang kamu isi.</p>
         </div>
+        <div style={{ fontSize: 12, color: '#bbb', marginBottom: 18 }}>
+          <span style={{ display: 'block', marginBottom: 7 }}>Ikon perjalanan</span>
+          <div style={{ display: 'flex', gap: 8 }}>
+            {[['plane', 'Pesawat'], ['bus', 'Bus']].map(([value, label]) => {
+              const active = (content.ldrVehicle === 'bus' ? 'bus' : 'plane') === value;
+              return (
+                <button key={value} type="button" aria-pressed={active} onClick={() => set('ldrVehicle', value)} style={{ padding: '9px 12px', color: '#eee', background: active ? '#6d28d9' : '#222', border: '1px solid #555', borderRadius: 6, fontSize: 12 }}>{label}</button>
+              );
+            })}
+          </div>
+          <p style={{ fontSize: 11, lineHeight: 1.6, color: '#999', marginTop: 6 }}>Pilih pesawat untuk jarak jauh atau bus untuk perjalanan darat antarkota.</p>
+        </div>
+        <div style={{ fontSize: 12, color: '#bbb', marginBottom: 18 }}>
+          <span style={{ display: 'block', marginBottom: 7 }}>Zoom peta</span>
+          <div style={{ display: 'flex', gap: 8 }}>
+            {[['normal', 'Normal'], ['closeup', 'Close-up']].map(([value, label]) => {
+              const active = (content.ldrMapZoom === 'closeup' ? 'closeup' : 'normal') === value;
+              return (
+                <button key={value} type="button" aria-pressed={active} onClick={() => set('ldrMapZoom', value)} style={{ padding: '9px 12px', color: '#eee', background: active ? '#6d28d9' : '#222', border: '1px solid #555', borderRadius: 6, fontSize: 12 }}>{label}</button>
+              );
+            })}
+          </div>
+          <p style={{ fontSize: 11, lineHeight: 1.6, color: '#999', marginTop: 6 }}>Gunakan Close-up saat jarak kedua kota dekat (seperti Bandung - Tangsel) agar posisi pin dan animasi perjalanan lebih jelas.</p>
+        </div>
         {field('ldrPreTitle', 'Pre-title')}
         {field('ldrTitle1', 'Judul baris 1')}
         {field('ldrTitle2', 'Judul baris 2')}

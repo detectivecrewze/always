@@ -30,6 +30,8 @@ When processing a real order, carry the same LDR fields into `gift:{slug}` and `
 {
   ldrEnabled: false,
   ldrLocale: 'id', // 'id' | 'en'
+  ldrVehicle: 'plane', // 'plane' | 'bus'
+  ldrMapZoom: 'normal', // 'normal' | 'closeup'
   ldrPreTitle: 'a little map of us',
   ldrTitle1: 'Ada Jarak,',
   ldrTitle2: 'Ada Kita',
@@ -50,6 +52,8 @@ Coordinates are optional strings. Valid latitude is -90 to 90 and longitude -180
 Distance is a separate, manually confirmed positive number. It appears only if both city names are present. It is never inferred from the map, city labels, or coordinates and is not a flight itinerary distance.
 
 `ldrLocale` only switches the built-in labels and distance text (`'id'` for Dari/Untuk/Sekitar, `'en'` for From/To/About); a missing value means Indonesian, and Studio's LDR tab sets it via **Bahasa label LDR**.
+
+`ldrVehicle` switches the animated route icon (`'plane'` default, `'bus'` upright side-view facing direction of travel) and `ldrMapZoom` switches between default framing (`'normal'`) and tighter regional framing (`'closeup'`) for nearby cities, both set in Studio's LDR tab.
 
 ## Map asset and compatibility
 

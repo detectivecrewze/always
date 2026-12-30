@@ -2,14 +2,17 @@
 
 import { useId, useMemo } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Plane } from 'lucide-react';
+import { Bus, Plane } from 'lucide-react';
 import land from '@/data/ldr-land.json';
+import { getLdrVehicle } from '@/lib/ldr';
 import { getLdrMap, buildLdrFlight, mapPointToCoordinates } from '@/lib/ldrMap';
 import styles from './LdrSection.module.css';
 
 export default function LdrMap({ data, onSelect, selectedPin = 'origin', originLabel = 'asal', destinationLabel = 'tujuan', locale = 'id' }) {
   const mapId = useId();
   const reducedMotion = useReducedMotion();
+  const vehicle = getLdrVehicle(data);
+  const isBus = vehicle === 'bus';
   const map = useMemo(() => getLdrMap(data, Boolean(onSelect)), [data, onSelect]);
   const origin = map.origin ? map.project(map.origin) : null;
   const destination = map.destination ? map.project(map.destination) : null;
@@ -45,10 +48,26 @@ export default function LdrMap({ data, onSelect, selectedPin = 'origin', originL
             <text y="-18" textAnchor="middle" fill="var(--color-accent)" fontSize="13" fontWeight="600">{letter}</text>
           </g>
         ))}
-        {route && !onSelect && <>
-          <motion.g key={route.path} className={styles.flight} data-ldr-plane="moving" aria-hidden="true"
-            initial={route.points[0]}
-            animate={reducedMotion ? route.points[0] : {
+        {route && !onSelect && (isBus ? <>
+          <motion.g key={`${route.path}-${vehicle}`} className={styles.flight} data-ldr-plane="moving" data-ldr-vehicle="bus" aria-hidden="true"
+            initial={{ x: route.points[0].x, y: route.points[0].y, rotate: route.points[0].busRotate }}
+            animate={reducedMotion ? { x: route.points[0].x, y: route.points[0].y, rotate: route.points[0].busRotate } : {
+              x: route.points.map(point => point.x),
+              y: route.points.map(point => point.y),
+              rotate: route.points.map(point => point.busRotate),
+            }}
+            transition={reducedMotion ? { duration: 0 } : { duration: 12, repeat: Infinity, repeatDelay: 1, ease: 'linear' }}
+            style={{ transformOrigin: '0px 0px' }}
+          >
+            <g transform={route.facingLeft ? 'scale(-1 1)' : undefined}><Bus x="-13" y="-13" width="26" height="26" strokeWidth="1.6" fill="var(--color-surface)" /></g>
+          </motion.g>
+          <g className={styles.stillPlane} data-ldr-vehicle="bus" transform={`translate(${route.points[24].x} ${route.points[24].y}) rotate(${route.points[24].busRotate})`} aria-hidden="true">
+            <g transform={route.facingLeft ? 'scale(-1 1)' : undefined}><Bus x="-13" y="-13" width="26" height="26" strokeWidth="1.6" fill="var(--color-surface)" /></g>
+          </g>
+        </> : <>
+          <motion.g key={`${route.path}-${vehicle}`} className={styles.flight} data-ldr-plane="moving" data-ldr-vehicle="plane" aria-hidden="true"
+            initial={{ x: route.points[0].x, y: route.points[0].y, rotate: route.points[0].rotate }}
+            animate={reducedMotion ? { x: route.points[0].x, y: route.points[0].y, rotate: route.points[0].rotate } : {
               x: route.points.map(point => point.x), y: route.points.map(point => point.y), rotate: route.points.map(point => point.rotate),
             }}
             transition={reducedMotion ? { duration: 0 } : { duration: 12, repeat: Infinity, repeatDelay: 1, ease: 'linear' }}
@@ -56,10 +75,10 @@ export default function LdrMap({ data, onSelect, selectedPin = 'origin', originL
           >
             <g transform="rotate(45)"><Plane x="-12" y="-12" width="24" height="24" strokeWidth="1.5" fill="var(--color-surface)" /></g>
           </motion.g>
-          <g className={styles.stillPlane} transform={`translate(${route.points[24].x} ${route.points[24].y}) rotate(${route.points[24].rotate + 45})`} aria-hidden="true">
+          <g className={styles.stillPlane} data-ldr-vehicle="plane" transform={`translate(${route.points[24].x} ${route.points[24].y}) rotate(${route.points[24].rotate + 45})`} aria-hidden="true">
             <Plane x="-12" y="-12" width="24" height="24" strokeWidth="1.5" fill="var(--color-surface)" />
           </g>
-        </>}
+        </>)}
       </g>
     </svg>
   );
